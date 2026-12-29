@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Yarixaaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --linen: #f7f2ea;
+      --linen-deep: #ede4d6;
+      --paper: #fcfaf6;
+      --ink: #231f1d;
+      --ink-soft: #5c534d;
+      --terracotta: #b86b52;
+      --sage: #6b7d6b;
+      --brass: #b8924a;
+      --plum: #6d597a;
+      --cobalt: #3d5a80;
+      --crimson: #9e3b33;
+      --border: rgba(35, 31, 29, 0.12);
+      --shadow: 0 18px 45px rgba(35, 31, 29, 0.08);
+      --shadow-lg: 0 28px 70px rgba(35, 31, 29, 0.16);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(184, 107, 82, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(107, 125, 107, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(184, 146, 74, 0.12), transparent 50%),
+        var(--linen);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      border-radius: 100% 0 100% 18%;
+      opacity: 0.45;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.55;
+      }
+      88% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translate3d(var(--drift, 45px), 108vh, 0) rotate(var(--spin, 320deg));
+        opacity: 0;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 16px 72px;
+    }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, rgba(252, 250, 246, 0.96) 0%, rgba(245, 238, 227, 0.94) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 22px 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .corner-botanical {
+      position: absolute;
+      width: 124px;
+      height: 124px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    .corner-botanical.tl { top: -8px; left: -10px; }
+    .corner-botanical.tr { top: -8px; right: -10px; transform: scaleX(-1); }
+    .corner-botanical.bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
+    .corner-botanical.br { bottom: -10px; right: -10px; transform: scale(-1); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(184, 107, 82, 0.1);
+      border: 1px solid rgba(184, 107, 82, 0.22);
+      color: var(--terracotta);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 14px;
+      width: 160px;
+      color: var(--brass);
+    }
+    .hero-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 146, 74, 0.65), transparent);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(40px, 11vw, 52px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      margin: 16px auto 24px;
+      max-width: 34ch;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 14px 24px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 24px rgba(35, 31, 29, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .section-head {
+      margin: 34px 4px 16px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .section-note {
+      margin: 8px auto 0;
+      max-width: 34ch;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .gifts-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .gift-card {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      overflow: hidden;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: var(--accent, var(--terracotta));
+    }
+
+    .gift-card:active {
+      transform: scale(0.985);
+    }
+
+    .gift-card.is-opened {
+      border-color: rgba(107, 125, 107, 0.45);
+      background: linear-gradient(180deg, #fcfaf6 0%, #f4f6f2 100%);
+    }
+
+    .gift-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .gift-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent, var(--terracotta));
+    }
+
+    .gift-status {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--linen-deep);
+      color: var(--ink-soft);
+    }
+
+    .gift-card.is-opened .gift-status {
+      background: rgba(107, 125, 107, 0.16);
+      color: #3f523f;
+    }
+
+    .gift-body {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gift-box-visual {
+      flex: 0 0 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: var(--linen);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .gift-title {
+      margin: 0 0 4px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .gift-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+
+    .gift-footer-hint {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-note {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 23, 21, 0.56);
+      backdrop-filter: blur(8px);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 470px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border-radius: 28px;
+      padding: 24px 20px 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(28px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--linen);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 3;
+    }
+
+    .modal-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      margin: 0 42px 8px 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      line-height: 1.04;
+    }
+
+    .modal-lead {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .llaollao-card {
+      background: var(--linen);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .llaollao-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #efe7da;
+      border: 1px solid rgba(35, 31, 29, 0.08);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .llaollao-quote {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 25px;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .llaollao-sub {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .color-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .color-pill {
+      border: 1px solid var(--border);
+      background: var(--linen);
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .color-pill.is-active {
+      border-color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 8px 18px rgba(35, 31, 29, 0.08);
+    }
+
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(35, 31, 29, 0.16);
+    }
+
+    .color-note-box {
+      background: var(--linen);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .color-note-text {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.28;
+    }
+
+    .wish-flowers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .wish-chip {
+      border: 1px solid var(--border);
+      background: var(--linen);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .wish-chip.is-active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .wish-stage {
+      background: var(--linen);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .wish-quote {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    .modal-action {
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        max-width: 540px;
+        padding-top: 28px;
+      }
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="hero">
+      <svg class="corner-botanical tl" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <path d="M8 124C22 72 56 36 122 14" stroke="#6b7d6b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M36 86C24 62 28 40 46 26C56 48 52 70 36 86Z" fill="#6b7d6b" fill-opacity="0.26"/>
+        <path d="M66 56C62 32 76 16 98 14C96 36 84 50 66 56Z" fill="#6b7d6b" fill-opacity="0.32"/>
+        <g transform="translate(88, 34)">
+          <ellipse cx="0" cy="-14" rx="8" ry="14" fill="#b86b52" fill-opacity="0.72"/>
+          <ellipse cx="13" cy="-4" rx="8" ry="14" transform="rotate(72)" fill="#c9826a" fill-opacity="0.72"/>
+          <ellipse cx="8" cy="12" rx="8" ry="14" transform="rotate(144)" fill="#b86b52" fill-opacity="0.72"/>
+          <ellipse cx="-8" cy="12" rx="8" ry="14" transform="rotate(216)" fill="#c9826a" fill-opacity="0.72"/>
+          <ellipse cx="-13" cy="-4" rx="8" ry="14" transform="rotate(288)" fill="#b86b52" fill-opacity="0.72"/>
+          <circle cx="0" cy="0" r="6" fill="#d4af6a"/>
+        </g>
+        <circle cx="32" cy="108" r="7" fill="#d4af6a" fill-opacity="0.65"/>
+        <circle cx="116" cy="64" r="4.5" fill="#b86b52" fill-opacity="0.5"/>
+      </svg>
+
+      <svg class="corner-botanical tr" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <path d="M8 124C22 72 56 36 122 14" stroke="#6b7d6b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M36 86C24 62 28 40 46 26C56 48 52 70 36 86Z" fill="#6b7d6b" fill-opacity="0.26"/>
+        <g transform="translate(84, 38)">
+          <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#d4af6a" fill-opacity="0.75"/>
+          <ellipse cx="11" cy="-3" rx="7" ry="12" transform="rotate(72)" fill="#b8924a" fill-opacity="0.7"/>
+          <ellipse cx="7" cy="10" rx="7" ry="12" transform="rotate(144)" fill="#d4af6a" fill-opacity="0.75"/>
+          <ellipse cx="-7" cy="10" rx="7" ry="12" transform="rotate(216)" fill="#b8924a" fill-opacity="0.7"/>
+          <ellipse cx="-11" cy="-3" rx="7" ry="12" transform="rotate(288)" fill="#d4af6a" fill-opacity="0.75"/>
+          <circle cx="0" cy="0" r="5" fill="#fcfaf6"/>
+        </g>
+      </svg>
+
+      <svg class="corner-botanical bl" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <path d="M10 120C32 76 64 46 116 24" stroke="#6b7d6b" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="56" cy="72" r="9" fill="#b86b52" fill-opacity="0.25"/>
+        <circle cx="24" cy="98" r="6" fill="#d4af6a" fill-opacity="0.45"/>
+      </svg>
+
+      <svg class="corner-botanical br" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <path d="M10 120C32 76 64 46 116 24" stroke="#6b7d6b" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="56" cy="72" r="9" fill="#6b7d6b" fill-opacity="0.25"/>
+      </svg>
+
+      <div class="eyebrow">Edición Especial · Yarixaaa</div>
+
+      <div class="hero-divider" aria-hidden="true">
+        <span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/>
+        </svg>
+        <span></span>
+      </div>
+
+      <h1>Feliz<br />Cumpleaños,<br /><em>Yarixa</em></h1>
+
+      <p class="hero-subtitle">
+        Que tengas un día diez y un año aún mejor. Te lo diré en persona, pero lo bueno se repite dos veces.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="#regalos">Abrir los regalos ↓</a>
+      </div>
+    </section>
+
+    <section id="regalos">
+      <div class="section-head">
+        <div class="section-kicker">Selección Oficial</div>
+        <h2 class="section-title">Tres cajas para abrir</h2>
+        <p class="section-note">
+          Toca cualquiera de los regalos para desatar el lazo y descubrir lo que hay dentro.
+        </p>
+      </div>
+
+      <div class="gifts-stack">
+        <button class="gift-card" type="button" data-open-gift="llaollao" style="--accent: var(--terracotta);">
+          <div class="gift-top">
+            <span class="gift-tag">Regalo 01 · El Antojo</span>
+            <span class="gift-status" data-status="llaollao">Sin abrir</span>
+          </div>
+          <div class="gift-body">
+            <div class="gift-box-visual" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="20" width="32" height="22" rx="5" fill="#b86b52" fill-opacity="0.18" stroke="#b86b52" stroke-width="2.2"/>
+                <rect x="6" y="14" width="36" height="8" rx="3" fill="#fcfaf6" stroke="#b86b52" stroke-width="2.2"/>
+                <path d="M24 14V42" stroke="#b86b52" stroke-width="2.2"/>
+                <path d="M24 14C20 8 13 8 13 12C13 15 20 14 24 14Z" fill="#b86b52" fill-opacity="0.35"/>
+                <path d="M24 14C28 8 35 8 35 12C35 15 28 14 24 14Z" fill="#b86b52" fill-opacity="0.35"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="gift-title">Operación llaollao</h3>
+              <p class="gift-desc">Una sorpresa fría con mucha diplomacia y cero remordimientos.</p>
+            </div>
+          </div>
+          <div class="gift-footer-hint">
+            <span>Toca para abrir este regalo</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button class="gift-card" type="button" data-open-gift="colors" style="--accent: var(--plum);">
+          <div class="gift-top">
+            <span class="gift-tag">Regalo 02 · Con Chispa</span>
+            <span class="gift-status" data-status="colors">Sin abrir</span>
+          </div>
+          <div class="gift-body">
+            <div class="gift-box-visual" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <circle cx="19" cy="20" r="9" fill="#3d5a80" fill-opacity="0.72"/>
+                <circle cx="30" cy="20" r="9" fill="#6d597a" fill-opacity="0.72"/>
+                <circle cx="19" cy="30" r="9" fill="#9e3b33" fill-opacity="0.72"/>
+                <circle cx="30" cy="30" r="9" fill="#b8924a" fill-opacity="0.78"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="gift-title">Descubre tu color</h3>
+              <p class="gift-desc">Elige un color y mira qué te toca hoy.</p>
+            </div>
+          </div>
+          <div class="gift-footer-hint">
+            <span>Elegir color</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button class="gift-card" type="button" data-open-gift="bouquet" style="--accent: var(--sage);">
+          <div class="gift-top">
+            <span class="gift-tag">Regalo 03 · Botánico</span>
+            <span class="gift-status" data-status="bouquet">Sin abrir</span>
+          </div>
+          <div class="gift-body">
+            <div class="gift-box-visual" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M24 41V22" stroke="#6b7d6b" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M24 33C17 32 14 27 15 22C20 23 23 27 24 33Z" fill="#6b7d6b" fill-opacity="0.35"/>
+                <path d="M24 30C31 29 34 24 33 19C28 20 25 24 24 30Z" fill="#6b7d6b" fill-opacity="0.35"/>
+                <circle cx="24" cy="16" r="7" fill="#b86b52" fill-opacity="0.75"/>
+                <circle cx="24" cy="16" r="3" fill="#fcfaf6"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="gift-title">Ramo de Deseos</h3>
+              <p class="gift-desc">Cinco deseos cortos para tu nuevo año.</p>
+            </div>
+          </div>
+          <div class="gift-footer-hint">
+            <span>Abrir ramo</span>
+            <span>→</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Hecho a mano en código para el cumpleaños de Yarixaaa.
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal-llaollao" role="dialog" aria-modal="true" aria-labelledby="llaollao-title">
+    <div class="modal-sheet">
+      <button class="modal-close" type="button" data-close-modal aria-label="Cerrar">×</button>
+      <div class="modal-kicker">Regalo 01 · El Antojo</div>
+      <h3 class="modal-title" id="llaollao-title">Operación llaollao</h3>
+      <p class="modal-lead">Abierto con total solemnidad y cero garantías nutricionales.</p>
+
+      <div class="llaollao-card">
+        <div class="llaollao-photo-frame">
+          <svg width="180" height="145" viewBox="0 0 220 175" fill="none" role="img" aria-label="Ilustración de un llaollao con topping">
+            <rect x="24" y="16" width="172" height="144" rx="22" fill="#fcfaf6"/>
+            <path d="M74 88H146L136 144C135 148 131 151 127 151H93C89 151 85 148 84 144L74 88Z" fill="#ffffff" stroke="#231f1d" stroke-opacity="0.18" stroke-width="2"/>
+            <rect x="86" y="106" width="48" height="22" rx="6" fill="#6b7d6b" fill-opacity="0.22"/>
+            <text x="110" y="121" text-anchor="middle" fill="#3f523f" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">llaollao</text>
+            <path d="M72 88C72 67 88 54 110 54C132 54 148 67 148 88Z" fill="#fffdf9" stroke="#231f1d" stroke-opacity="0.14" stroke-width="2"/>
+            <path d="M84 79C96 90 108 72 122 84C130 91 135 84 139 80" stroke="#b8924a" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="99" cy="67" r="6" fill="#b86b52"/>
+            <rect x="118" y="62" width="11" height="11" rx="2.5" transform="rotate(18 118 62)" fill="#d4af6a"/>
+            <path d="M134 92L152 38" stroke="#6b7d6b" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="llaollao-quote">“Te invitaría a un llao llao pero te estoy cuidando”</p>
+        <p class="llaollao-sub">
+          P.D.: Por ser tú haré una excepción y tienes un llao llao gratis. Condiciones: 1 solo topping (presupuesto limitado además es para que no te haga daño). Caduca el 15-01-2027. Si no lo reclamas me lo comeré yo.
+        </p>
+      </div>
+
+      <button class="btn-primary modal-action" type="button" data-close-modal>Aceptar esta muestra de cariño</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-colors" role="dialog" aria-modal="true" aria-labelledby="colors-title">
+    <div class="modal-sheet">
+      <button class="modal-close" type="button" data-close-modal aria-label="Cerrar">×</button>
+      <div class="modal-kicker">Regalo 02 · Con Chispa</div>
+      <h3 class="modal-title" id="colors-title">Descubre tu color</h3>
+      <p class="modal-lead">Toca uno de los cuatro colores para leer su veredicto.</p>
+
+      <div class="color-pills" id="colorPills"></div>
+
+      <div class="color-note-box">
+        <p class="color-note-text" id="colorNoteText"></p>
+      </div>
+
+      <button class="btn-primary modal-action" type="button" data-close-modal>Listo</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-bouquet" role="dialog" aria-modal="true" aria-labelledby="bouquet-title">
+    <div class="modal-sheet">
+      <button class="modal-close" type="button" data-close-modal aria-label="Cerrar">×</button>
+      <div class="modal-kicker">Regalo 03 · Botánico</div>
+      <h3 class="modal-title" id="bouquet-title">Ramo de Deseos</h3>
+      <p class="modal-lead">Toca cada opción para sacar tu deseo:</p>
+
+      <div class="wish-flowers" id="wishChips"></div>
+
+      <div class="wish-stage">
+        <p class="wish-quote" id="wishQuote"></p>
+      </div>
+
+      <button class="btn-primary modal-action" type="button" data-close-modal>Guardar deseos</button>
+    </div>
+  </div>
+
+  <script>
+    const discoverColors = [
+      {
+        name: "Azul",
+        hex: "#3d5a80",
+        note: "Paz mental y cielo despejado. Justo lo que no tienes cuando ves un espacio mal decorado."
+      },
+      {
+        name: "Morado",
+        hex: "#6d597a",
+        note: "Creatividad, magia y un poquito de caos bien disimulado."
+      },
+      {
+        name: "Rojo",
+        hex: "#9e3b33",
+        note: "No sabía qué decirte con este color, no se me ocurrió nada jajaja."
+      },
+      {
+        name: "Dorado",
+        hex: "#b8924a",
+        note: "Dorado, para compensar lo poco que brilla un martes."
+      }
+    ];
+
+    const bouquetWishes = [
+      {
+        label: "Luz Natural",
+        dot: "#b86b52",
+        quote: "Que cada rincón donde entres tenga siempre la luz cálida exacta y cero sombras tristes."
+      },
+      {
+        label: "Accesorios y Ropa",
+        dot: "#b8924a",
+        quote: "Espero que encuentres esa chaqueta de cuero y la cadena con la corona que tanto buscas."
+      },
+      {
+        label: "Playlist Yarixa",
+        dot: "#6b7d6b",
+        quote: "Que nunca te falte el temazo correcto en el momento exacto."
+      },
+      {
+        label: "Diversión",
+        dot: "#9e3b33",
+        quote: "Que todos tus días tengan algo de diversión aunque sea un poco."
+      },
+      {
+        label: "Arepa",
+        dot: "#6d597a",
+        quote: "Por muchas arepas más jajaja."
+      }
+    ];
+
+    const petalsLayer = document.getElementById("petalsLayer");
+    const petalColors = ["#d99b84", "#e4c388", "#9cb09c", "#e8d5cc"];
+    for (let i = 0; i < 14; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      const size = 9 + Math.random() * 9;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 0.72}px`;
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.background = petalColors[i % petalColors.length];
+      petal.style.animationDuration = `${11 + Math.random() * 10}s`;
+      petal.style.animationDelay = `${-Math.random() * 14}s`;
+      petal.style.setProperty("--drift", `${(Math.random() - 0.5) * 110}px`);
+      petal.style.setProperty("--spin", `${220 + Math.random() * 340}deg`);
+      petalsLayer.appendChild(petal);
+    }
+
+    function markOpened(giftKey) {
+      const card = document.querySelector(`[data-open-gift="${giftKey}"]`);
+      const badge = document.querySelector(`[data-status="${giftKey}"]`);
+      if (card) card.classList.add("is-opened");
+      if (badge) badge.textContent = "Abierto";
+    }
+
+    document.querySelectorAll("[data-open-gift]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-open-gift");
+        const modal = document.getElementById(`modal-${key}`);
+        if (modal) {
+          modal.classList.add("is-open");
+          markOpened(key);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const backdrop = btn.closest(".modal-backdrop");
+        if (backdrop) backdrop.classList.remove("is-open");
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("is-open");
+      });
+    });
+
+    const colorPills = document.getElementById("colorPills");
+    const colorNoteText = document.getElementById("colorNoteText");
+    discoverColors.forEach((item, index) => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = `color-pill${index === 0 ? " is-active" : ""}`;
+      pill.innerHTML = `<span class="swatch-dot" style="background:${item.hex}"></span><span>${item.name}</span>`;
+      pill.addEventListener("click", () => {
+        colorPills.querySelectorAll(".color-pill").forEach((el) => el.classList.remove("is-active"));
+        pill.classList.add("is-active");
+        colorNoteText.textContent = `“${item.note}”`;
+      });
+      colorPills.appendChild(pill);
+    });
+    colorNoteText.textContent = `“${discoverColors[0].note}”`;
+
+    const wishChips = document.getElementById("wishChips");
+    const wishQuote = document.getElementById("wishQuote");
+    bouquetWishes.forEach((wish, index) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = `wish-chip${index === 0 ? " is-active" : ""}`;
+      chip.innerHTML = `<span class="swatch-dot" style="width:10px;height:10px;box-shadow:none;border:none;background:${wish.dot}"></span><span>${wish.label}</span>`;
+      chip.addEventListener("click", () => {
+        wishChips.querySelectorAll(".wish-chip").forEach((el) => el.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        wishQuote.textContent = `“${wish.quote}”`;
+      });
+      wishChips.appendChild(chip);
+    });
+    wishQuote.textContent = `“${bouquetWishes[0].quote}”`;
+  </script>
+</body>
+</html>
